@@ -1,11 +1,13 @@
 {% extends 'base.html' %}
 
+{% block title %}Tag Form{% endblock %}
+
 {% block content %}
 <h1>{% if form.instance.pk %}Edit Tag{% else %}Add Tag{% endif %}</h1>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Save</button>
+    <button type="submit" class="save-button">Save</button>
+    <a href="{% url 'tasks:tag_list' %}" class="back-button">Back</a>
 </form>
-<a href="{% url 'tag_list' %}">Back to Tags</a>
 {% endblock %}

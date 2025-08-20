@@ -1,27 +1,40 @@
 {% extends 'base.html' %}
 
+{% block title %}Tasks{% endblock %}
+
 {% block content %}
-<h1>Todo List</h1>
-<a href="{% url 'task_create' %}">Add Task</a>
-<ul>
+<h1>Tasks</h1>
+<a href="{% url 'tasks:task_create' %}" class="save-button">Add Task</a>
+<table>
+    <tr>
+        <th>Content</th>
+        <th>Created at</th>
+        <th>Deadline</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
     {% for task in tasks %}
-        <li>
-            {{ task.content }}
-            {% if task.is_done %}(Done){% endif %}
-            {% if task.deadline %}- Deadline: {{ task.deadline }}{% endif %}
-            - Tags: {% for tag in task.tags.all %}{{ tag.name }} {% endfor %}
-
-            <a href="{% url 'task_update' task.id %}">Edit</a>
-            <a href="{% url 'task_delete' task.id %}">Delete</a>
-
-            {% if not task.is_done %}
-                <a href="{% url 'task_toggle' task.id %}">Complete</a>
+    <tr>
+        <td>{{ task.content }}</td>
+        <td>{{ task.created_at|date:"Y-m-d H:i" }}</td>
+        <td>
+            {% if task.deadline %}
+                {{ task.deadline|date:"Y-m-d H:i" }}
             {% else %}
-                <a href="{% url 'task_toggle' task.id %}">Undo</a>
+                -
             {% endif %}
-        </li>
+        </td>
+        <td>{{ task.is_done|yesno:"Done,Not done" }}</td>
+        <td>
+            <a href="{% url 'tasks:task_toggle' task.pk %}" class="complete-button">Toggle</a>
+            <a href="{% url 'tasks:task_update' task.pk %}" class="button">Edit</a>
+            <a href="{% url 'tasks:task_delete' task.pk %}" class="delete-button">Delete</a>
+        </td>
+    </tr>
     {% empty %}
-        <li>No tasks yet.</li>
+    <tr>
+        <td colspan="5">No tasks found.</td>
+    </tr>
     {% endfor %}
-</ul>
+</table>
 {% endblock %}
