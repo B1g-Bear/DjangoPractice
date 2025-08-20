@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<h1>Tasks</h1>
+<a href="{% url 'tasks:task_create' %}" class="save-button">Add Task</a>
+<table>
+    <tr>
+        <th>Content</th>
+        <th>Created at</th>
+        <th>Deadline</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.content }}</td>
+        <td>{{ task.created_at|date:"Y-m-d H:i" }}</td>
+        <td>
+            {% if task.deadline %}
+                {{ task.deadline|date:"Y-m-d H:i" }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td>{{ task.is_done|yesno:"Done,Not done" }}</td>
+        <td>
+            <a href="{% url 'tasks:task_toggle' task.pk %}" class="complete-button">Toggle</a>
+            <a href="{% url 'tasks:task_update' task.pk %}" class="button">Edit</a>
+            <a href="{% url 'tasks:task_delete' task.pk %}" class="delete-button">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No tasks found.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
