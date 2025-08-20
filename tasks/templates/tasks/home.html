@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Todo List</h1>
+<a href="{% url 'task_create' %}">Add Task</a>
+<ul>
+    {% for task in tasks %}
+        <li>
+            {{ task.content }}
+            {% if task.is_done %}(Done){% endif %}
+            {% if task.deadline %}- Deadline: {{ task.deadline }}{% endif %}
+            - Tags: {% for tag in task.tags.all %}{{ tag.name }} {% endfor %}
+
+            <a href="{% url 'task_update' task.id %}">Edit</a>
+            <a href="{% url 'task_delete' task.id %}">Delete</a>
+
+            {% if not task.is_done %}
+                <a href="{% url 'task_toggle' task.id %}">Complete</a>
+            {% else %}
+                <a href="{% url 'task_toggle' task.id %}">Undo</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No tasks yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
